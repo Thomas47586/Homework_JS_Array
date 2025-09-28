@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>homeWorkJSArray</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <h1
+      class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl text-center mt-4"
+    >
+      Homework JS Array
+    </h1>
+
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="inputNum"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Thêm số vào đây..."
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          id="collectNumber"
+        >
+          Thêm số
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto my-5">
+      <div
+        class="flex items-center px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-200"
+      >
+        <i class="fa-regular fa-hand-point-right text-3xl"></i>
+        <textarea
+          id="numBox"
+          rows="1"
+          class="block mx-4 p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Dãy số xuất hiện ở đây"
+        ></textarea>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="showTongSoDuong"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Tổng các số dương trong mảng"
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="tongSoDuong()"
+        >
+          Tổng số dương
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="showDemSoDuong"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số lượng số dương trong mảng"
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="demSoDuong()"
+        >
+          Đếm số dương
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="showMinNum"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số nhỏ nhất trong mảng"
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="minNum()"
+        >
+          Số nhỏ nhất
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="showMinPosNum"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số dương nhỏ nhất trong mảng"
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="minPosNum()"
+        >
+          Số dương nhỏ nhất
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="showLastEvenNum"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số chẵn cuối cùng trong mảng"
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="lastEvenNum()"
+        >
+          Tìm số
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <input
+        type="number"
+        id="viTri1"
+        class="my-3 block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        placeholder="Nhập vị trí 1"
+      />
+      <input
+        type="number"
+        id="viTri2"
+        class="my-3 block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        placeholder="Nhập vị trí 2"
+      />
+      <div class="relative">
+        <input
+          type="text"
+          id="showDaySo"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Dãy số sau khi đổi chỗ"
+        />
+        <button
+          type="text"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="showExchangeNum()"
+        >
+          Đổi chỗ
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="text"
+          id="showDaySoTangDan"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Dãy số tăng dần"
+        />
+        <button
+          type="text"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="listDescNum()"
+        >
+          Tìm số
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="text"
+          id="showPrimeNum"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số nguyên tố đầu tiên trong mảng"
+        />
+        <button
+          type="text"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="firstPrimeNum()"
+        >
+          Tìm số
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="number"
+          id="inputNum2"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Thêm số vào đây..."
+        />
+        <button
+          type="submit"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          id="collectNumber2"
+        >
+          Thêm số
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto my-5">
+      <div
+        class="flex items-center px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-200"
+      >
+        <i class="fa-regular fa-hand-point-right text-3xl"></i>
+        <textarea
+          id="numBox2"
+          rows="1"
+          class="block mx-4 p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Dãy số xuất hiện ở đây"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="text"
+          id="showDemSoNguyen"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số lượng số nguyên"
+        />
+        <button
+          type="text"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="isInteger()"
+        >
+          Đếm số nguyên
+        </button>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+    <div class="max-w-md mx-auto">
+      <div class="relative">
+        <input
+          type="text"
+          id="showSoDuongVsSoAm"
+          class="block w-full p-4 ps-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Số nguyên tố đầu tiên trong mảng"
+        />
+        <button
+          type="text"
+          class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          onclick="compareNevAndPos()"
+        >
+          So sánh
+        </button>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
